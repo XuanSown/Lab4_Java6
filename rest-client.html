@@ -1,0 +1,75 @@
+<h3>RESTful Web API</h3>
+<hr>
+<button onclick="doGetAll()">Get All</button>
+<button onclick="doGetByKey()">Get By Key</button>
+<button onclick="doPost()">Post</button>
+<button onclick="doPut()">Put</button>
+<button onclick="doDelete()">Delete</button>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js">
+</script>
+<script>
+    const host = "https://lab4-java6-dceac-default-rtdb.firebaseio.com";
+
+    function doGetAll() {
+        var url = `${host}/student.json`;
+        axios.get(url).then(resp => {
+            console.log("Success", resp.data);
+        }).catch(error => {
+            console.log("Error", error);
+        })
+    }
+
+    function doGetByKey() {
+        var key = "-OoW2TQKQy5mPMTyZJOc";
+        var url = `${host}/students/${key}.json`;
+        axios.get(url).then(resp => {
+            console.log("Success", resp.data);
+        }).catch(error => {
+            console.log("Error", error);
+        });
+    }
+
+    function doPost() {
+        var url = `${host}/students.json`;
+        var data = {
+            "id": "SV01",
+            "name": "Sinh viên 01",
+            "mark": 5,
+            "gender": true
+        };
+
+        axios.post(url, data).then(resp => {
+            console.log("Success", resp.data);
+        }).catch(error => {
+            console.log("Error", error);
+        });
+    }
+
+    function doPut() {
+        var key = "-OoW2PGy-YYA2nBXt4P-";
+        var url = `${host}/students/${key}.json`;
+        var data = {
+            "id": "SV006",
+            "name": "Sinh viên Hi",
+            "mark": 8.5,
+            "gender": true
+        };
+
+        axios.put(url, data).then(resp => {
+            console.log("Success", resp.data);
+        }).catch(error => {
+            console.log("Error", error);
+        });
+    }
+
+    function doDelete() {
+        var key = "-OoW2PGy-YYA2nBXt4P-";
+        var url = `${host}/students/${key}.json`;
+
+        axios.delete(url).then(resp => {
+            console.log("Success", resp.data);
+        }).catch(error => {
+            console.log("Error", error);
+        });
+    }
+</script>
